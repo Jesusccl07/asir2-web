@@ -3,7 +3,11 @@ window.ASIR = {
   subjects: [
     { slug:'sad',  code:'SAD',  name:'Seguridad y Alta Disponibilidad', teacher:'Óscar Gómez García', color:'#FF3B30', icon:'shield',
       blurb:'Seguridad informática, amenazas y protección de sistemas.',
-      topics:[ { n:1, title:'Tema 1', items:[ { id:'examen-tema-1', title:'Examen Tema 1', type:'Examen', desc:'Examen de repaso del Tema 1, con preguntas y autocorrección.', file:'temas/sad/examen-tema-1.html' } ] } ] },
+      topics:[ { n:1, title:'Tema 1', items:[ { id:'examen-tema-1', title:'Examen Tema 1', type:'Examen', desc:'Examen de repaso del Tema 1, con preguntas y autocorrección.', file:'temas/sad/examen-tema-1.html' } ] },
+        { n:2, title:'Tema 2 · Cortafuegos', items:[
+        { id:'tema-2', title:'Teoría del Tema 2', type:'Apuntes', desc:'Filtrado de paquetes, DMZ, nftables (hooks, cadenas, reglas, NAT, límites y logs), netplan y el cortafuegos de Windows, con laboratorios.', file:'temas/sad/tema-2.html#teoria' },
+        { id:'tema-2-practica', title:'Práctica del Tema 2', type:'Práctica', desc:'Ubuntu como router y cortafuegos paso a paso, y los 5 requisitos de la oficina resueltos.', file:'temas/sad/tema-2.html#practica' },
+        { id:'tema-2-test', title:'Test Tema 2', type:'Test', desc:'Casi 150 preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/sad/tema-2.html#test' } ] } ] },
     { slug:'ipei', code:'IPEII', name:'Itinerario Personal para la Empleabilidad II', teacher:'Gema Abad Rubio', color:'#FF9500', icon:'brief', blurb:'Orientación laboral y empleabilidad.', topics:[] },
     { slug:'ialp', code:'IALP', name:'Implantación de Aplicaciones Web — Lenguajes de Programación', teacher:'Alfonso José Padilla Navarrete', color:'#AF52DE', icon:'code', blurb:'Algoritmos, PSeInt y fundamentos de programación.',
       topics:[

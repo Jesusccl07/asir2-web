@@ -37,3 +37,11 @@ Para que todos los usuarios aparezcan en el mismo ranking hace falta una base de
 - `tema-N-data.js` · teoría (secciones), práctica (checklist, chuleta, ejercicios resueltos en PSeInt y Python) y preguntas de clase.
 - `tema-N-preguntas.js` · banco de preguntas (la primera opción es la correcta; se mezclan al mostrarlas).
 - `tema-N-labs.js` · laboratorios interactivos de cada tema.
+
+## SAD · Tema 2 (Cortafuegos)
+
+`temas/sad/tema-2.html` con las vistas `#teoria`, `#practica` y `#test` (ranking `sad2-ranking`).
+
+- `sad.css` y `sad-engine.js` · estilo (acento rojo) y motor, copia adaptada de los de SRI.
+- `tema-2-data.js` · teoría, práctica, ejercicios y preguntas de clase. Las correcciones a los apuntes van marcadas.
+- `tema-2-preguntas.js` · banco de preguntas. `tema-2-labs.js` · laboratorios.
