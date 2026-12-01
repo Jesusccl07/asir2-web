@@ -23,6 +23,20 @@
   function visible(){return exams.filter(function(e){return !e.deleted&&e.date&&SUBJ[e.subject]})}
   function key(e){return e.date+' '+(e.time||'00:00')}
 
+  /* exámenes apuntados por el administrador: se añaden una vez a cada navegador y, si luego se borran, no vuelven */
+  var SEED=[
+    {id:'seed-sri-teorico-2026-12-02',subject:'SRI',date:'2026-12-02',topics:'Examen teórico'},
+    {id:'seed-sri-practico-2026-12-03',subject:'SRI',date:'2026-12-03',topics:'Examen práctico'}];
+  (function(){
+    var add=false;
+    SEED.forEach(function(s){
+      if(exams.some(function(e){return e.id===s.id}))return;
+      exams.push({id:s.id,subject:s.subject,date:s.date,time:'',teacher:SUBJ[s.subject].t,type:'examen',topics:s.topics,notes:'',grade:'',done:false,createdAt:Date.now(),updatedAt:Date.now()});
+      add=true;
+    });
+    if(add)save();
+  })();
+
   var today=ymd(new Date()),cur=new Date();cur.setDate(1);var sel=null;
 
   function when(date){

@@ -61,3 +61,9 @@ Después hay que añadirlo a `assets/data.js` (catálogo) y subir.
 3. Práctica: pasos en fases con comandos copiables, chuleta, fallos típicos, ejercicios con solución y preguntas de clase.
 4. Test: mínimo ~10 preguntas por bloque en 3 niveles, con explicación; niveles de XP con nombres de la asignatura.
 5. Colección de ranking propia `tN-ranking`, registrar en `assets/data.js`, probar en móvil y oscuro, subir.
+
+## 5. Acceso (login) — obligatorio en TODA página nueva
+Toda la web está tras una puerta de acceso (`assets/gate.js`). **Cada `.html` nuevo debe llevar como primera línea del `<head>`**:
+`<script src="../../assets/gate.js"></script>` (ruta relativa según la profundidad; `assets/gate.js` en la raíz).
+Sin esa línea la página queda abierta a cualquiera. Las cuentas están en `gate.js` (solo hashes PBKDF2 salados). Para crear una cuenta nueva se genera salt+hash con Node (`crypto.pbkdf2Sync(pw, salt, 150000, 32, 'sha256')`) y se añade a `USERS`; `first:true` obliga a cambiar la contraseña en el primer acceso (se guarda en Firestore, colección `cuentas-ranking`).
+Es una puerta en el navegador, no seguridad real (Pages es estático y el repo es público).
