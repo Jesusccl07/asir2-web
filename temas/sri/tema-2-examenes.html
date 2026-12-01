@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="../../assets/gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<title>SRI · Tema 2 · Exámenes de DNS</title>
+<meta name="description" content="Tema 2 de SRI: servicio DNS, espacio de nombres, consultas, zonas, registros, BIND, DNS dinámico y seguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="sri.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+</head>
+<body>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/claude-shim.js"></script>
+
+<header class="top">
+  <a class="brand" href="#teoria"><span class="logo">&gt;_</span><span class="t">SRI · Tema 2<small>EXÁMENES</small></span></a>
+  
+  <div class="tools">
+    <a class="btn sm" href="tema-2.html#test">Volver al tema</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema claro/oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<section class="view on" id="v-ex" style="display:block">
+<div class="container" style="max-width:860px">
+  <div class="p-hero"><span class="eyebrow"><i></i> Solo teoría · tipo test</span><h1>Exámenes del <span style="color:var(--acc)">Tema 2</span></h1>
+  <p class="muted" style="max-width:62ch;margin:0">Cinco exámenes de unas 20 preguntas con respuestas cortas. 25 minutos, sin penalización, nota sobre 10. Las opciones se mezclan cada vez.</p></div>
+  <div id="exList" class="grid g2" style="margin-top:22px"></div>
+  <div id="exRun" style="display:none"></div>
+</div></section>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<footer class="footer">SRI · Tema 2 · DNS — Apuntes de Servicios de Red e Internet (UT2) · Hecho para repasar 💚</footer>
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gradRes" x1="0" x2="1"><stop offset="0" stop-color="#4ade80"/><stop offset=".6" stop-color="#60a5fa"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+
+<script src="tema-2-examenes-data.js"></script>
+<script src="tema-2-examenes.js"></script>
+<a id="asir-back" href="../../asignatura.html?s=sri" aria-label="Volver a SRI" style="--c:#28B850;bottom:14px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>SRI</span></a><link rel="stylesheet" href="../../assets/back.css">
+</body>
+</html>

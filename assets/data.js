@@ -40,7 +40,8 @@ window.ASIR = {
         { n:2, title:'Tema 2 · DNS: el sistema de nombres de dominio', items:[
         { id:'tema-2', title:'Teoría del Tema 2', type:'Apuntes', desc:'DNS completo: espacio de nombres y FQDN, consultas recursivas e iterativas, resolución inversa, caché y TTL, zonas, registros, SOA, BIND, DDNS y seguridad, con laboratorios interactivos.', file:'temas/sri/tema-2.html#teoria' },
         { id:'tema-2-practica', title:'Práctica del Tema 2', type:'Práctica', desc:'Servidor DNS maestro, esclavo y caché con BIND paso a paso, clientes Linux y Windows y ejercicios resueltos.', file:'temas/sri/tema-2.html#practica' },
-        { id:'tema-2-test', title:'Test Tema 2', type:'Test', desc:'Más de 160 preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/sri/tema-2.html#test' } ] } ] },
+        { id:'tema-2-test', title:'Test Tema 2', type:'Test', desc:'Más de 160 preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/sri/tema-2.html#test' },
+        { id:'tema-2-examenes', title:'Exámenes Tema 2 (teoría)', type:'Examen', desc:'Cinco exámenes tipo test de teoría de DNS, con respuestas cortas, temporizador y nota sobre 10.', file:'temas/sri/tema-2-examenes.html' } ] } ] },
     { slug:'iaw',  code:'IAW',  name:'Implantación de Aplicaciones Web', teacher:'Raúl', color:'#00B8D9', icon:'globe',
       blurb:'Servidores web, XAMPP, PHP y aplicaciones en la nube.',
       topics:[ { n:1, title:'Tema 1', items:[ { id:'test-tema-1', title:'Test Tema 1', type:'Test', desc:'Test del Tema 1 con ranking de puntuaciones.', file:'temas/iaw/test-tema-1.html' } ] } ] },
