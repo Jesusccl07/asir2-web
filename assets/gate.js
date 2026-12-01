@@ -8,6 +8,7 @@
     clement:{name:'CLEMENT',iter:150000,salt:'768baa1a5ab74e537942f1061c691812',hash:'34996734c6c31d386412e631b6231710b8f013ae674d8f45a07b61e1050d9b06'},
     abraham:{name:'ABRAHAM',iter:150000,salt:'d3ef6e4d8bbc608974dd728fc152b40d',hash:'93fc6f78b8315a3454cc1e74cfdc4c6f3d926c6358f62c74ae9d7807d21585c3',first:true}
   };
+  window.ASIR_USER_LIST=Object.keys(USERS).map(function(k){return{id:k,name:USERS[k].name}});
   var SES='asir.session',OVR='asir.auth.',COL='cuentas-ranking',DAYS=30;
   var self=document.currentScript,base=self&&self.src?self.src.replace(/[^/]*$/,''):'assets/';
   function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -22,7 +23,7 @@
   var CSS='#gate-out{position:fixed;right:12px;bottom:12px;z-index:2147482000;padding:7px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#0d0f1ccc;color:#cfd3ea;font:600 12px "Segoe UI",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}#gate-out:hover{opacity:1}';
   var ses=rd(SES);
   if(ses&&ses.exp>Date.now()&&USERS[ses.u]){
-    window.ASIR_USER=USERS[ses.u].name;
+    window.ASIR_USER=USERS[ses.u].name;window.ASIR_USER_ID=ses.u;
     var s0=document.createElement('style');s0.textContent=CSS;document.head.appendChild(s0);
     ready(addOut);return;
   }
