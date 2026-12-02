@@ -33,7 +33,7 @@
     /* nombre fijo = cuenta; foto de la cuenta junto a su nombre en cualquier ranking */
     function decorate(){
       ['nick','alias'].forEach(function(i){var e=document.getElementById(i);if(e&&e.value!==window.ASIR_USER){e.value=window.ASIR_USER;e.readOnly=true;e.title='Tu nombre es el de tu cuenta'}});
-      Array.prototype.forEach.call(document.querySelectorAll('table.rank td,.nm,#rank li,#rows .nm'),function(el){
+      Array.prototype.forEach.call(document.querySelectorAll('table.rank td,[id*="ank"] td,[id*="ank"] li,.nm'),function(el){
         if(el.querySelector('.gav'))return;
         var t=(el.firstChild&&el.firstChild.nodeType===3?el.firstChild.nodeValue:el.textContent||'').trim().toLowerCase().replace(/\s*\(.*$/,'');
         if(!AV[t])return;
