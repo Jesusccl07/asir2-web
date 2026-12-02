@@ -10,6 +10,7 @@
     froi:{name:'FROI',iter:150000,salt:'c773f7f7702cef63b64027907e8c0c41',hash:'712cb98f325e813c4e97cd328bf3b68a01fba62dc78e9cd98706ccf161bc93ff',first:true}
   };
   window.ASIR_USER_LIST=Object.keys(USERS).map(function(k){return{id:k,name:USERS[k].name}});
+  var AV={froi:'froi.jpg'};
   var SES='asir.session',OVR='asir.auth.',COL='cuentas-ranking',DAYS=30;
   var self=document.currentScript,base=self&&self.src?self.src.replace(/[^/]*$/,''):'assets/';
   function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -17,11 +18,13 @@
   function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
   function addOut(){
     if(document.getElementById('gate-out'))return;
-    var b=document.createElement('button');b.id='gate-out';b.type='button';b.textContent='Salir · '+window.ASIR_USER;
+    var b=document.createElement('button');b.id='gate-out';b.type='button';var av=AV[window.ASIR_USER.toLowerCase()];
+    if(av){var im=document.createElement('img');im.src=base+'avatars/'+av;im.alt='';im.className='gav';b.appendChild(im)}
+    b.appendChild(document.createTextNode('Salir · '+window.ASIR_USER));
     b.onclick=function(){try{localStorage.removeItem(SES)}catch(e){}location.reload()};
     document.body.appendChild(b);
   }
-  var CSS='#gate-out{position:fixed;right:12px;bottom:12px;z-index:2147482000;padding:7px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#0d0f1ccc;color:#cfd3ea;font:600 12px "Segoe UI",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}#gate-out:hover{opacity:1}';
+  var CSS='#gate-out{position:fixed;right:12px;bottom:12px;z-index:2147482000;padding:7px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#0d0f1ccc;color:#cfd3ea;font:600 12px "Segoe UI",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}#gate-out:hover{opacity:1}#gate-out{display:flex;align-items:center;gap:8px}#gate-out .gav{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid #ffffff55}';
   var ses=rd(SES);
   if(ses&&ses.exp>Date.now()&&USERS[ses.u]){
     window.ASIR_USER=USERS[ses.u].name;window.ASIR_USER_ID=ses.u;
