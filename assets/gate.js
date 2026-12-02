@@ -29,7 +29,21 @@
   if(ses&&ses.exp>Date.now()&&USERS[ses.u]){
     window.ASIR_USER=USERS[ses.u].name;window.ASIR_USER_ID=ses.u;
     var s0=document.createElement('style');s0.textContent=CSS;document.head.appendChild(s0);
-    ready(addOut);return;
+    ready(addOut);
+    /* nombre fijo = cuenta; foto de la cuenta junto a su nombre en cualquier ranking */
+    function decorate(){
+      ['nick','alias'].forEach(function(i){var e=document.getElementById(i);if(e&&e.value!==window.ASIR_USER){e.value=window.ASIR_USER;e.readOnly=true;e.title='Tu nombre es el de tu cuenta'}});
+      Array.prototype.forEach.call(document.querySelectorAll('table.rank td,.nm,#rank li,#rows .nm'),function(el){
+        if(el.querySelector('.gav'))return;
+        var t=(el.firstChild&&el.firstChild.nodeType===3?el.firstChild.nodeValue:el.textContent||'').trim().toLowerCase().replace(/\s*\(.*$/,'');
+        if(!AV[t])return;
+        var im=document.createElement('img');im.src=base+'avatars/'+AV[t];im.alt='';im.className='gav';
+        im.style.cssText='width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:7px;border:1px solid #8884';
+        el.insertBefore(im,el.firstChild);
+      });
+    }
+    ready(function(){decorate();var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(decorate,60)}).observe(document.body,{childList:true,subtree:true,characterData:true})});
+    return;
   }
 
   /* sin sesión: se oculta todo hasta entrar */

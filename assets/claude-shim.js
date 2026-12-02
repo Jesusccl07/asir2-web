@@ -8,6 +8,9 @@
   function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   var user=rd(LS.user,null);
   if(!user){user={id:'u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36),name:''};wr(LS.user,user)}
+  /* con sesión iniciada la identidad ES la cuenta: un documento por cuenta y el nombre no se puede cambiar */
+  var ACC=window.ASIR_USER||'';
+  if(ACC){user={id:ACC.toLowerCase(),name:ACC};wr(LS.user,user)}
   var cfg=(window.ASIR_CONFIG||{}).firebase;
   var m=(location.pathname.match(/temas\/([^/]+)\/([^/.]+)/)||[]);
   var ctx={subject:m[1]||'',topic:m[2]||''};
@@ -66,6 +69,7 @@
       },
       set:function(data){
         data=JSON.parse(JSON.stringify(data));
+        if(ACC){if('nick' in data)data.nick=ACC;if('alias' in data)data.alias=ACC}
         (all[col]=all[col]||{})[id]=data;save();logHist(col,id,data);notify(col);
         return base?remote.set(path,data).then(function(){notify(col)}):Promise.resolve();
       },
