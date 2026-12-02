@@ -6,7 +6,8 @@
 (function(){
   var USERS={
     clement:{name:'CLEMENT',iter:150000,salt:'768baa1a5ab74e537942f1061c691812',hash:'34996734c6c31d386412e631b6231710b8f013ae674d8f45a07b61e1050d9b06'},
-    abraham:{name:'ABRAHAM',iter:150000,salt:'d3ef6e4d8bbc608974dd728fc152b40d',hash:'93fc6f78b8315a3454cc1e74cfdc4c6f3d926c6358f62c74ae9d7807d21585c3',first:true}
+    abraham:{name:'ABRAHAM',iter:150000,salt:'d3ef6e4d8bbc608974dd728fc152b40d',hash:'93fc6f78b8315a3454cc1e74cfdc4c6f3d926c6358f62c74ae9d7807d21585c3',first:true},
+    froi:{name:'FROI',iter:150000,salt:'c773f7f7702cef63b64027907e8c0c41',hash:'712cb98f325e813c4e97cd328bf3b68a01fba62dc78e9cd98706ccf161bc93ff',first:true}
   };
   window.ASIR_USER_LIST=Object.keys(USERS).map(function(k){return{id:k,name:USERS[k].name}});
   var SES='asir.session',OVR='asir.auth.',COL='cuentas-ranking',DAYS=30;
