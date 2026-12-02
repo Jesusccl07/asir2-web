@@ -64,6 +64,10 @@ Después hay que añadirlo a `assets/data.js` (catálogo) y subir.
 
 ## 5. Acceso (login) — obligatorio en TODA página nueva
 Toda la web está tras una puerta de acceso (`assets/gate.js`). **Cada `.html` nuevo debe llevar como primera línea del `<head>`**:
-`<script src="../../assets/gate.js"></script>` (ruta relativa según la profundidad; `assets/gate.js` en la raíz).
+`<script src="../../assets/gate.js?v=3"></script>` (con `?v=N`; subir N al cambiar gate.js para saltar la caché) (ruta relativa según la profundidad; `assets/gate.js` en la raíz).
 Sin esa línea la página queda abierta a cualquiera. Las cuentas están en `gate.js` (solo hashes PBKDF2 salados). Para crear una cuenta nueva se genera salt+hash con Node (`crypto.pbkdf2Sync(pw, salt, 150000, 32, 'sha256')`) y se añade a `USERS`; `first:true` obliga a cambiar la contraseña en el primer acceso (se guarda en Firestore, colección `cuentas-ranking`).
 Es una puerta en el navegador, no seguridad real (Pages es estático y el repo es público).
+
+## 6. Cuentas y fotos de perfil
+Cuentas en `gate.js` (`USERS`): CLEMENT, ABRAHAM, FROI. **Al generar el hash la sal se decodifica como HEX**: `pbkdf2Sync(pw, Buffer.from(salt,'hex'), 150000, 32, 'sha256')` (si se usa la sal como texto, la cuenta no entra).
+Foto de perfil: `assets/avatars/<cuenta>.jpg` (256×256) + entrada en `AV` de `gate.js`. Se muestra sola en el botón «Salir» y en cualquier ranking (tablas `table.rank`, contenedores con id que contenga «ank», `.nm`). Con sesión, el nombre del ranking = la cuenta y no se puede cambiar (lo fuerza `claude-shim.js`).
