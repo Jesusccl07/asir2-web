@@ -46,7 +46,7 @@ window.ASIR = {
       blurb:'Servidores web, XAMPP, PHP y aplicaciones en la nube.',
       topics:[ { n:1, title:'Tema 1', items:[ { id:'test-tema-1', title:'Test Tema 1', type:'Test', desc:'Test del Tema 1 con ranking de puntuaciones.', file:'temas/iaw/test-tema-1.html' } ] } ] },
     { slug:'asgbd',code:'ASGBD',name:'Administración de Sistemas Gestores de Bases de Datos', teacher:'Javier García-Retamero Redondo', color:'#F2A900', icon:'db',
-      blurb:'Oracle: arquitectura, CDB/PDB, instalación y gestión de espacio.',
+      blurb:'Oracle: arquitectura, instancia, usuarios y permisos, e informes.',
       topics:[ { n:1, title:'Tema 1', items:[
         { id:'apuntes-oracle', title:'Apuntes Oracle', type:'Apuntes', desc:'Apuntes de teoría para el examen: arquitectura, CDB y PDB, espacio.', file:'temas/asgbd/apuntes-oracle.html' },
         { id:'oracle-docker', title:'Oracle en Docker', type:'Práctica', desc:'Instalación, arranque y parada de Oracle en Docker, con test y ranking.', file:'temas/asgbd/oracle-docker.html' },
@@ -54,7 +54,11 @@ window.ASIR = {
         { n:2, title:'Tema 2 · Administración de la instancia', items:[
         { id:'tema-2', title:'Teoría del Tema 2', type:'Apuntes', desc:'Arranque y parada, cuentas de administrador, parámetros, listener, clientes, diccionario de datos y trazas, con laboratorios interactivos.', file:'temas/asgbd/tema-2.html#teoria' },
         { id:'tema-2-practica', title:'Práctica del Tema 2', type:'Práctica', desc:'Checklist por fases, chuleta de comandos y los ejercicios resueltos con el usuario SCOTT.', file:'temas/asgbd/tema-2.html#practica' },
-        { id:'tema-2-test', title:'Test Tema 2', type:'Test', desc:'Preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/asgbd/tema-2.html#test' } ] } ] },
+        { id:'tema-2-test', title:'Test Tema 2', type:'Test', desc:'Preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/asgbd/tema-2.html#test' } ] },
+        { n:3, title:'Tema 3 · Usuarios, permisos e informes', items:[
+        { id:'tema-3', title:'Teoría del Tema 3', type:'Apuntes', desc:'Usuarios, autenticación, privilegios, roles, perfiles, sinónimos e informes con SQL*Plus, con laboratorios interactivos.', file:'temas/asgbd/tema-3.html#teoria' },
+        { id:'tema-3-practica', title:'Práctica del Tema 3', type:'Práctica', desc:'Los ejercicios de clase con SCOTT, USU1 y USU2 paso a paso, chuleta de comandos y errores típicos.', file:'temas/asgbd/tema-3.html#practica' },
+        { id:'tema-3-test', title:'Test Tema 3', type:'Test', desc:'Más de 180 preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/asgbd/tema-3.html#test' } ] } ] },
     { slug:'herramientas', code:'EXTRA', name:'Herramientas', teacher:'', color:'#5E5CE6', icon:'cal',
       blurb:'Utilidades para organizar el curso.',
       topics:[ { n:1, title:'Organización', items:[ { id:'examenes', title:'Exámenes', type:'Herramienta', desc:'Agenda de exámenes con autorrelleno según tu horario.', file:'temas/herramientas/examenes.html', offset:84 } ] } ] }

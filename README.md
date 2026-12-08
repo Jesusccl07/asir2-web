@@ -45,3 +45,12 @@ Para que todos los usuarios aparezcan en el mismo ranking hace falta una base de
 - `sad.css` y `sad-engine.js` · estilo (acento rojo) y motor, copia adaptada de los de SRI.
 - `tema-2-data.js` · teoría, práctica, ejercicios y preguntas de clase. Las correcciones a los apuntes van marcadas.
 - `tema-2-preguntas.js` · banco de preguntas. `tema-2-labs.js` · laboratorios.
+
+## ASGBD · Tema 3 (Usuarios, permisos e informes)
+
+`temas/asgbd/tema-3.html` con las vistas `#teoria`, `#practica` y `#test` (ranking `asgbd-t3-ranking`).
+
+- `asgbd.css` y `asgbd-engine.js` · estilo y motor, copia adaptada de los de SAD con resaltado de SQL.
+- `tema-3-teoria-1.js` (usuarios a sinónimos) y `tema-3-teoria-2.js` (informes de SQL*Plus) · teoría. Las correcciones a los apuntes van marcadas.
+- `tema-3-data.js` · práctica, chuleta, ejercicios y preguntas de clase.
+- `tema-3-preguntas.js` · banco de preguntas. `tema-3-labs.js` · laboratorios.
