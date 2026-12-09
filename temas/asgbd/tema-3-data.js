@@ -35,7 +35,7 @@ phases:[
   ['c1','sc','Primero quita lo de PUBLIC y da SELECT transmisible','Si no quitas lo de PUBLIC, USU2 podría ver DEPT igualmente y la prueba no demostraría nada.','REVOKE ALL ON dept FROM PUBLIC;\nGRANT SELECT ON dept TO usu1 WITH GRANT OPTION;'],
   ['c2','u1','USU1 se lo pasa a USU2','','GRANT SELECT ON scott.dept TO usu2;'],
   ['c3','u2','USU2 consulta DEPT','','SELECT * FROM scott.dept;'],
-  ['c4','sc','Ver las concesiones','Busca la fila con GRANTOR = USU1 y la que tiene GRANTABLE = YES.','SELECT owner, table_name, grantor, grantee, privilege, grantable\nFROM user_tab_privs;'],
+  ['c4','sc','Ver las concesiones','Busca la fila con GRANTOR = USU1 y la que tiene GRANTABLE = YES. También salen dos filas que pone Oracle solo (EXECUTE sobre DBMS_MONITOR e INHERIT PRIVILEGES): ignóralas.','SELECT owner, table_name, grantor, grantee, privilege, grantable\nFROM user_tab_privs;'],
   ['c5','sc','Revocar a USU1','','REVOKE SELECT ON dept FROM usu1;\nREVOKE UPDATE ON emp FROM usu1;'],
   ['c6','u2','Comprobar la cascada','ORA-00942: USU2 también lo ha perdido.','SELECT * FROM scott.dept;']]},
  {t:'Roles y perfiles',c:'#6a48d6',s:[
@@ -52,7 +52,7 @@ phases:[
   ['e5','sys','Sinónimo público sobre EMP','El permiso se da sobre EMP, que es a donde apunta.','CREATE PUBLIC SYNONYM acceso_publico_depart FOR scott.emp;\nGRANT SELECT ON scott.emp TO PUBLIC;']]},
  {t:'El informe',c:'#13893f',s:[
   ['f1','pl','Crear el script con EDIT','Copia el «informe completo» del último bloque de teoría.','EDIT C:\\SQL\\LISTADO.SQL'],
-  ['f2','pl','Ejecutarlo','Conectado como SCOTT.','@ C:\\SQL\\LISTADO.SQL'],
+  ['f2','pl','Ejecutarlo','Conectado como SCOTT. En ACCOUNTING sale también MiNombre, la fila 9000 de la fase 2, sin salario: no cambia la suma.','@ C:\\SQL\\LISTADO.SQL'],
   ['f3','pl','Hacer que pregunte el departamento','Añade el ACCEPT antes del SELECT y la condición en el WHERE.',"SET VERIFY OFF\nACCEPT DEPAR NUMBER PROMPT 'Departamento: '\nSELECT ename, sal FROM emp WHERE deptno=&DEPAR;"],
   ['f4','so','Abrir el LISTADO.LST','Comprueba que tiene títulos, subtotales y total, y que no salen las sentencias.','notepad C:\\SQL\\LISTADO.LST']]}],
 cheat:[
