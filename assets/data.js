@@ -58,7 +58,11 @@ window.ASIR = {
         { n:3, title:'Tema 3 · Usuarios, permisos e informes', items:[
         { id:'tema-3', title:'Teoría del Tema 3', type:'Apuntes', desc:'Usuarios, autenticación, privilegios, roles, perfiles, sinónimos e informes con SQL*Plus, con laboratorios interactivos.', file:'temas/asgbd/tema-3.html#teoria' },
         { id:'tema-3-practica', title:'Práctica del Tema 3', type:'Práctica', desc:'Los ejercicios de clase con SCOTT, USU1 y USU2 paso a paso, chuleta de comandos y errores típicos.', file:'temas/asgbd/tema-3.html#practica' },
-        { id:'tema-3-test', title:'Test Tema 3', type:'Test', desc:'Más de 180 preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/asgbd/tema-3.html#test' } ] } ] },
+        { id:'tema-3-test', title:'Test Tema 3', type:'Test', desc:'Más de 180 preguntas en 3 niveles con rachas, XP, modo examen y ranking.', file:'temas/asgbd/tema-3.html#test' } ] },
+        { n:4, title:'Tema 4 · Automatización: planificador, scripts y disparadores', items:[
+        { id:'tema-4', title:'Teoría del Tema 4', type:'Apuntes', desc:'DBMS_SCHEDULER, scripts de shell con SQL*Plus y cron, y disparadores de tabla, sustitución y sistema, comprobado en Oracle.', file:'temas/asgbd/tema-4.html#teoria' },
+        { id:'tema-4-practica', title:'Práctica del Tema 4', type:'Práctica', desc:'Job de los tablespaces, scripts de log y triggers de la práctica en casa, paso a paso y con solución.', file:'temas/asgbd/tema-4.html#practica' },
+        { id:'tema-4-test', title:'Test Tema 4', type:'Test', desc:'160 preguntas en 3 niveles con modo examen, repaso de fallos y ranking.', file:'temas/asgbd/tema-4.html#test' } ] } ] },
     { slug:'herramientas', code:'EXTRA', name:'Herramientas', teacher:'', color:'#5E5CE6', icon:'cal',
       blurb:'Utilidades para organizar el curso.',
       topics:[ { n:1, title:'Organización', items:[ { id:'examenes', title:'Exámenes', type:'Herramienta', desc:'Agenda de exámenes con autorrelleno según tu horario.', file:'temas/herramientas/examenes.html', offset:84 } ] } ] }

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="../../assets/gate.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#192028">
+<title>ASGBD · Tema 4 · Automatización: planificador, scripts y disparadores</title>
+<meta name="description" content="Tema 4 de ASGBD: planificador de tareas de Oracle (DBMS_SCHEDULER), scripts desde la shell y disparadores (triggers), con práctica y test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="t4.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+</head>
+<body>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/claude-shim.js"></script>
+
+<header class="top">
+  <a class="brand" href="#teoria"><span class="sq">T4</span><span><b>Automatización de tareas en Oracle</b><small>ASGBD, tema 4</small></span></a>
+  <nav class="tabs" aria-label="Partes de la página">
+    <a href="#teoria" data-v="teoria">Teoría</a>
+    <a href="#practica" data-v="practica">Práctica</a>
+    <a href="#test" data-v="test">Test</a>
+  </nav>
+  <div class="tools">
+    <button class="ib" id="printBtn" type="button" title="Imprimir o guardar la teoría en PDF" aria-label="Imprimir la teoría"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg></button>
+    <button class="ib" id="themeBtn" type="button" title="Modo claro u oscuro" aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.3 6.3 0 0 0 9.5 9.5z"/></svg></button>
+  </div>
+</header>
+
+<!-- TEORÍA -->
+<main class="view" id="v-teoria">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kick">Tema 4 de Administración de Sistemas Gestores de Bases de Datos</p>
+      <h1>Automatizar tareas en Oracle</h1>
+      <p class="lead">Un administrador no puede estar conectado a las once de la noche para guardar cuánto espacio queda en cada tablespace. En este tema aprendes las tres formas de conseguir que Oracle haga ese trabajo solo:</p>
+      <ul class="routes">
+        <li><a href="#parte1"><span class="rn">1</span><b>El planificador de tareas</b><span>Oracle ejecuta un procedimiento cada cierto tiempo con DBMS_SCHEDULER.</span></a></li>
+        <li><a href="#parte2"><span class="rn">2</span><b>Scripts desde la shell</b><span>Linux lanza SQL*Plus, recoge el resultado en un fichero y lo programa con cron.</span></a></li>
+        <li><a href="#parte3"><span class="rn">3</span><b>Disparadores</b><span>Un bloque PL/SQL se ejecuta solo cuando pasa algo: un UPDATE, un login, un DROP.</span></a></li>
+      </ul>
+    </div>
+    <div class="cal" id="heroCal">
+      <div class="cal-h"><h2>¿Cuándo se ejecutará mi tarea?</h2><p>Escribe un <code>repeat_interval</code> y mira las ejecuciones que calcularía el planificador a partir de ahora.</p></div>
+      <div class="cal-in"><label for="calExpr">Expresión de calendario</label><input id="calExpr" type="text" spellcheck="false" autocomplete="off" value="FREQ=MINUTELY; INTERVAL=2; BYDAY=MON,TUE,WED,THU,FRI"></div>
+      <div class="presets" id="calPresets"></div>
+      <div class="strip" id="calStrip"></div>
+      <ul class="cal-list" id="calList"></ul>
+      <p class="cal-err" id="calErr" hidden></p>
+      <div class="cal-f" id="calNote"></div>
+    </div>
+  </div>
+
+  <details class="mtoc" id="mtoc"></details>
+  <div class="layout">
+    <aside class="toc" aria-label="Índice del tema"><nav id="tocNav"></nav><div class="prog">Leídas <b id="readN">0</b> de <span id="readTotal">0</span> secciones<div class="bar"><i id="readBar"></i></div><button type="button" id="readReset">Reiniciar lectura</button></div></aside>
+    <div id="theory"></div>
+  </div>
+</div>
+</main>
+
+<!-- PRÁCTICA -->
+<main class="view" id="v-practica">
+<div class="wrap">
+  <div class="p-head">
+    <div><h1>Práctica del tema 4</h1><div id="pIntro"></div></div>
+    <div class="pstat"><span class="muted sm">Pasos completados</span><br><b id="pDone">0</b> <span class="muted">de <span id="pTotal">0</span></span><div class="bar"><i id="pBar"></i></div><button class="lnk sm" type="button" id="pReset">Desmarcar todo</button></div>
+  </div>
+  <div class="p-layout">
+    <nav class="pnav" aria-label="Fases de la práctica"><h4>Fases</h4><div id="phaseNav"></div>
+      <div class="ex-links"><h4>Además</h4><a href="#p-cmds"><span></span>Chuleta de comandos</a><a href="#p-fail"><span></span>Errores y cómo salir</a><a href="#p-ej"><span></span>Ejercicios resueltos</a><a href="#p-qa"><span></span>Dudas de clase</a></div></nav>
+    <div class="pmain">
+      <div id="phases"></div>
+      <h2 class="p-h2" id="p-cmds">Chuleta de comandos</h2>
+      <p class="p-sub">Todo lo que se usa en el tema, con el sitio donde se escribe.</p>
+      <div class="tscroll"><table class="tbl" id="cheat"><thead><tr><th>Comando</th><th>Dónde</th><th>Para qué</th></tr></thead><tbody></tbody></table></div>
+      <h2 class="p-h2" id="p-fail">Errores y cómo salir de ellos</h2>
+      <p class="p-sub">Los mensajes que salen de verdad al hacer la práctica, copiados de Oracle 26ai.</p>
+      <div class="fails" id="pFail"></div>
+      <h2 class="p-h2" id="p-ej">Ejercicios resueltos</h2>
+      <p class="p-sub">Los enunciados del profesor y algunos más del mismo estilo. Intenta hacerlos antes de abrir la solución.</p>
+      <div class="exfilter" id="exFilter" role="group" aria-label="Filtrar ejercicios"></div>
+      <ul class="exlist" id="exList"></ul>
+      <h2 class="p-h2" id="p-qa">Dudas de clase</h2>
+      <div id="qa"></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- TEST -->
+<main class="view" id="v-test"><div class="wrap" id="testRoot"></div></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<footer class="footer">Apuntes del tema 4 de ASGBD a partir de las presentaciones de Javier García-Retamero Redondo. Los ejemplos se han ejecutado en Oracle Database Free 26ai (la imagen de Docker de clase); donde algo no se ha podido probar, se dice.</footer>
+
+<script src="t4-engine.js"></script>
+<script src="tema-4-teoria.js"></script>
+<script src="tema-4-data.js"></script>
+<script src="tema-4-preguntas.js"></script>
+<script>TE.boot()</script>
+<script src="tema-4-labs.js"></script>
+<a id="asir-back" href="../../asignatura.html?s=asgbd" aria-label="Volver a ASGBD" style="--c:#946200;bottom:14px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>ASGBD</span></a><link rel="stylesheet" href="../../assets/back.css">
+</body>
+</html>
