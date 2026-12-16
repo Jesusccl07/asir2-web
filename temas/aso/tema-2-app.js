@@ -291,7 +291,8 @@ const EX=[
  ['e22','Funciones','Áreas y perímetros','Menú con funciones para el cuadrado, el rectángulo y la circunferencia (pi = 4*a(1)).','./aso_t02_sh_e22_clementejesus.sh','Radio 2 → Área 12.56 · Perímetro 12.56'],
  ['e23','Funciones','Múltiplos V1, V2, V3 y array','Múltiplos de 3 hasta 3000; después de NUM hasta LIMITE con validación, una cadena y un array.','./aso_t02_sh_e23_clementejesus.sh','NUM=7, LIMITE=50 → 7 14 21 28 35 42 49'],
  ['seguimiento_A','Seguimiento','Tipo A · ¿Cabe la clonación?','origen=476.94 GiB. Pedir el tamaño del disco de destino hasta que sea un real no negativo. Si es 0, error de lectura (exit 1); si es ≥ origen, correcto (exit 0); si no, insuficiente (exit 1).','./ej06d_seguimiento1_tipoA.sh; echo "Código: $?"','hola → lo vuelve a pedir · 0 → error de lectura (1) · 300 → insuficiente (1) · 500 → correcto (0)'],
- ['seguimiento_B','Seguimiento','Tipo B · Cuota de la carpeta personal','limite=2048.50 MiB. Pedir el espacio ocupado hasta que sea un real no negativo. Si es 0, sin límite (exit 0); si supera el límite, cuota superada (exit 1); si no, cuota correcta (exit 0).','./ej06d_seguimiento1_tipoB.sh; echo "Código: $?"','-5 → lo vuelve a pedir · 0 → sin límite (0) · 3000 → cuota superada (1) · 2048.50 → correcta (0)']];
+ ['seguimiento_B','Seguimiento','Tipo B · Cuota de la carpeta personal','limite=2048.50 MiB. Pedir el espacio ocupado hasta que sea un real no negativo. Si es 0, sin límite (exit 0); si supera el límite, cuota superada (exit 1); si no, cuota correcta (exit 0).','./ej06d_seguimiento1_tipoB.sh; echo "Código: $?"','-5 → lo vuelve a pedir · 0 → sin límite (0) · 3000 → cuota superada (1) · 2048.50 → correcta (0)'],
+ ['final_01','Finales','Espacio ocupado por los usuarios','Con sudo: recorrer /home con for, guardar usuario;tamaño (du -sk) en un fichero temporal con fecha y hora, y mostrar un menú: listado, ordenado, el que más ocupa (puede haber empate) y total. Al salir se borra el temporal.','sudo ./aso_t02_sh_final01_clementejesus.sh','Sin sudo → aviso y exit 1 · 1 → usuario1 (111 KB) · 2 → de mayor a menor · 3 → el máximo, con empates · 4 → total en KB · 0 → borra el temporal y sale']];
 SCR.seguimiento_A={file:'ej06d_seguimiento1_tipoA.sh',code:String.raw`#!/bin/bash
 # Tipo A: comprobar que el disco de destino tiene capacidad suficiente para la clonación
 
@@ -362,7 +363,87 @@ fi
 echo "La cuota de disco es correcta ($ocupado MiB de $limite MiB)."
 exit 0
 `};
-const CATC={Inicio:'#0c9a6a',Aritmética:'#c76a05',Cadenas:'#d93b55',Ficheros:'#1a6fd6',Bucles:'#6a48d6',Arrays:'#0e7bbd',Funciones:'#7a4cc2',Seguimiento:'#e0475b'};
+SCR.final_01={file:'aso_t02_sh_final01_clementejesus.sh',code:String.raw`#!/bin/bash
+# Analiza el espacio ocupado por los directorios personales de /home
+# Uso: sudo ./aso_t02_sh_final01_clementejesus.sh
+
+# 1. Comprobar que se ejecuta con privilegios de administrador (root tiene UID 0)
+if [ "$(id -u)" -ne 0 ]
+then
+    echo "Aviso: este script se tiene que ejecutar con sudo."
+    exit 1
+fi
+
+# 2. Crear el fichero temporal con la fecha y hora actuales en el nombre
+temporal="/tmp/espacio_$(date +%Y%m%d_%H%M%S).txt"
+touch "$temporal"
+
+# 3. Recorrer /home y guardar una línea usuario;tamaño por cada directorio
+for elemento in /home/*
+do
+    if [ -d "$elemento" ]
+    then
+        usuario=$(basename "$elemento")
+        tamano=$(du -sk "$elemento" | awk '{print $1}')
+        echo "$usuario;$tamano" >> "$temporal"
+    fi
+done
+
+# 4. Menú iterativo: se repite hasta que se elige 0
+opcion=""
+while [ "$opcion" != "0" ]
+do
+    clear
+    echo "Análisis del espacio ocupado por los usuarios"
+    echo "================================================"
+    echo "1. Mostrar el espacio ocupado por cada usuario."
+    echo "2. Mostrar los usuarios ordenados de mayor a menor espacio ocupado."
+    echo "3. Mostrar el usuario que más espacio ocupa."
+    echo "4. Mostrar el espacio total ocupado por todos los usuarios."
+    echo "0. Salir."
+    read -p "Elige una opción: " opcion
+    echo ""
+
+    case "$opcion" in
+        1)
+            awk -F';' '{print $1 " (" $2 " KB)"}' "$temporal"
+            ;;
+        2)
+            # -t';' separador, -k2,2 segunda columna, n numérico, r de mayor a menor
+            sort -t';' -k2,2nr "$temporal" | awk -F';' '{print $1 " (" $2 " KB)"}'
+            ;;
+        3)
+            # Primero el tamaño máximo; después, todos los usuarios que lo tienen
+            maximo=$(sort -t';' -k2,2nr "$temporal" | head -1 | awk -F';' '{print $2}')
+            grep ";$maximo$" "$temporal" | awk -F';' '{print $1 " (" $2 " KB)"}'
+            ;;
+        4)
+            total=0
+            while read -r linea
+            do
+                tamano=$(echo "$linea" | awk -F';' '{print $2}')
+                total=$((total + tamano))
+            done < "$temporal"
+            echo "Espacio total ocupado: $total KB"
+            ;;
+        0)
+            rm -f "$temporal"
+            echo "Fichero temporal borrado. Hasta luego."
+            ;;
+        *)
+            echo "Error: opción no válida."
+            ;;
+    esac
+
+    if [ "$opcion" != "0" ]
+    then
+        echo ""
+        read -p "Pulsa Intro para continuar..."
+    fi
+done
+exit 0
+`};
+const CATC={Inicio:'#0c9a6a',Aritmética:'#c76a05',Cadenas:'#d93b55',Ficheros:'#1a6fd6',Bucles:'#6a48d6',Arrays:'#0e7bbd',Funciones:'#7a4cc2',Seguimiento:'#e0475b',Finales:'#0a8f8f'};
 let exCat='Todos';
 function paintEx(){$('#exFilter').innerHTML=['Todos',...Object.keys(CATC)].map(c=>'<button class="tchip" type="button" aria-pressed="'+(c===exCat)+'" data-c="'+c+'">'+c+'</button>').join('');
   $$('#exFilter button').forEach(b=>b.onclick=()=>{exCat=b.dataset.c;paintEx()});
